@@ -1,0 +1,27 @@
+services:
+  # Python Whisper Service
+  - type: web
+    name: whisper-service
+    env: python
+    region: oregon
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python whisper_service.py
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: PYTHON_VERSION
+        value: 3.12.0
+    healthCheckPath: /health
+    
+  # Next.js App
+  - type: web
+    name: proptalk-app
+    env: node
+    region: oregon
+    plan: starter
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: WHISPER_SERVICE_URL
+        sync: false
